@@ -1,16 +1,17 @@
-
-# Stage 1: Build Spring Boot application
-FROM maven:3.9-eclipse-temurin-21 AS build
+# Stage 1: Build application using Java 25
+FROM maven:3.9.16-eclipse-temurin-25 AS build
 
 WORKDIR /app
 
 COPY . .
 
-RUN mvn clean package -DskipTests
+RUN chmod +x mvnw
+
+RUN ./mvnw clean package -DskipTests
 
 
-# Stage 2: Run Spring Boot application
-FROM eclipse-temurin:21-jre
+# Stage 2: Run application using Java 25
+FROM eclipse-temurin:25-jre
 
 WORKDIR /app
 
